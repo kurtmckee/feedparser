@@ -137,18 +137,15 @@ Registering a third-party date handler
 
 ..  code-block:: python
 
+    from datetime import datetime
     import feedparser
-    import re
-
-    _my_date_pattern = re.compile(
-        r'(\d{,2})/(\d{,2})/(\d{4}) (\d{,2}):(\d{2}):(\d{2})')
 
     def myDateHandler(aDateString):
         """parse a UTC date in MM/DD/YYYY HH:MM:SS format"""
-        month, day, year, hour, minute, second = \
-            _my_date_pattern.search(aDateString).groups()
-        return (int(year), int(month), int(day), \
-            int(hour), int(minute), int(second), 0, 0, 0)
+        try:
+            return datetime.strptime(aDateString, "%m/%d/%Y %H:%M:%S").utctimetuple()
+        except ValueError:
+            return None
 
     feedparser.registerDateHandler(myDateHandler)
     d = feedparser.parse(...)
@@ -162,10 +159,9 @@ be registered is the first one tried, and so on in reverse order of
 registration.)
 
 
-If your date handler returns ``None``, or anything other than a
-:program:`Python` 9-tuple date, or raises an exception of any kind, the error
-will be silently ignored and the other registered date handlers will be tried
-in order.  If no date handlers succeed, then the date is not parsed, and the
+Return ``None`` when a date does not match your handler's format. The other
+registered date handlers will then be tried in order. If no date handlers
+succeed, the date is not parsed, and the
 \*_parsed value will not be present in the results dictionary.  The original
 date string will still be available in the appropriate element in the results
 dictionary.
