@@ -104,7 +104,9 @@ class JSONParser:
             entry["updated_parsed"] = _parse_date(e["date_modified"])
 
         if "tags" in e:
-            entry["category"] = e["tags"]
+            entry["tags"] = [
+                FeedParserDict(term=tag, scheme=None, label=None) for tag in e["tags"]
+            ]
 
         if "author" in e:
             self.parse_author(e["author"], entry)
