@@ -1,0 +1,4 @@
+Fixed
+-----
+
+*   Expose JSON Feed tags through the normalized entry tags list and category alias.
