@@ -1,0 +1,10 @@
+<!--
+Description: iTunes channel subtitle after description does not replace it
+Expect:      not bozo and feed['description'] == 'Channel description' and feed['subtitle'] == 'Channel description' and feed['subtitle_detail']['value'] == 'Channel description'
+-->
+<rss xmlns:itunes="http://www.itunes.com/DTDs/Podcast-1.0.dtd">
+<channel>
+  <description>Channel description</description>
+  <itunes:subtitle>Example subtitle</itunes:subtitle>
+</channel>
+</rss>
