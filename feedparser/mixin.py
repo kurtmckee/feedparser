@@ -185,6 +185,8 @@ class XMLParserMixin(
         self.infeed = 0
         self.inentry = 0
         self.incontent = 0
+        self.in_itunes_subtitle = 0
+        self.description_subtitle_contexts = set()
         self.intextinput = 0
         self.inimage = 0
         self.inauthor = 0
@@ -644,6 +646,15 @@ class XMLParserMixin(
             context = self._get_context()
             if element == "description":
                 element = "subtitle"
+                self.description_subtitle_contexts.add(id(context))
+            elif (
+                element == "subtitle"
+                and self.in_itunes_subtitle
+                and id(context) in self.description_subtitle_contexts
+            ):
+                # The channel description takes precedence over
+                # <itunes:subtitle>, regardless of the order of the elements.
+                return output
             context[element] = output
             if element == "link":
                 # fix query variables; see above for the explanation
