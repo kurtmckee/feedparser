@@ -62,7 +62,11 @@ class Namespace:
         self._start_subtitle(attrs_d)
 
     def _end_itunes_subtitle(self):
-        self._end_subtitle()
+        self.in_itunes_subtitle += 1
+        try:
+            self._end_subtitle()
+        finally:
+            self.in_itunes_subtitle -= 1
 
     def _start_itunes_summary(self, attrs_d):
         self._start_summary(attrs_d)
