@@ -1,0 +1,7 @@
+{
+    "__TEST__": "Description: a JSON Feed version 1 singular 'author' still populates the authors list Expect: not bozo and len(feed.authors) == 1 and feed.authors[0].name == 'Solo Writer' and feed.authors[0].email == 'solo@example.org' and feed.author == 'Solo Writer (solo@example.org)' -->",
+    "version": "https://jsonfeed.org/version/1",
+    "title": "Legacy Author Example",
+    "author": { "name": "Solo Writer", "url": "mailto:solo@example.org" },
+    "items": []
+}
