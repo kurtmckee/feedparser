@@ -73,8 +73,7 @@ class JSONParser:
         for src, dst in self.FEED_FIELDS:
             if src in data:
                 self.feeddata[dst] = data[src]
-        if "author" in data:
-            self.parse_author(data["author"], self.feeddata)
+        self.parse_authors(data, self.feeddata)
         # TODO: hubs; expired has no RSS equivalent
 
         self.entries = [self.parse_entry(e) for e in data["items"]]
@@ -106,8 +105,7 @@ class JSONParser:
         if "tags" in e:
             entry["category"] = e["tags"]
 
-        if "author" in e:
-            self.parse_author(e["author"], entry)
+        self.parse_authors(e, entry)
 
         if "attachments" in e:
             entry["enclosures"] = [self.parse_attachment(a) for a in e["attachments"]]
@@ -115,15 +113,48 @@ class JSONParser:
         return entry
 
     @staticmethod
-    def parse_author(parent, dest):
-        dest["author_detail"] = detail = FeedParserDict()
-        if "name" in parent:
-            dest["author"] = detail["name"] = parent["name"]
-        if "url" in parent:
-            if parent["url"].startswith("mailto:"):
-                detail["email"] = parent["url"][7:]
-            else:
-                detail["href"] = parent["url"]
+    def parse_authors(source, dest):
+        """Parse the author information of a JSON feed or item.
+
+        JSON Feed version 1.1 defines ``authors`` (a list of author objects).
+        Version 1 defined a single ``author`` object, which 1.1 retains for
+        backward compatibility; when both are present, ``authors`` wins.
+        """
+        authors = source.get("authors")
+        if not authors and "author" in source:
+            authors = [source["author"]]
+        if not authors:
+            return
+
+        details = []
+        for author in authors:
+            detail = FeedParserDict()
+            if "name" in author:
+                detail["name"] = author["name"]
+            if "url" in author:
+                if author["url"].startswith("mailto:"):
+                    detail["email"] = author["url"][7:]
+                else:
+                    detail["href"] = author["url"]
+            if detail:
+                details.append(detail)
+        if not details:
+            return
+
+        dest["authors"] = details
+        # Mirror the first author into the singular fields. The JSON Feed spec
+        # notes that, for compatibility, ``author`` matches the first entry of
+        # ``authors``.
+        primary = details[0]
+        dest["author_detail"] = primary
+        name = primary.get("name")
+        email = primary.get("email")
+        if name and email:
+            dest["author"] = f"{name} ({email})"
+        elif name:
+            dest["author"] = name
+        elif email:
+            dest["author"] = email
 
     @staticmethod
     def parse_attachment(attachment):

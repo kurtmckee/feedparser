@@ -1,0 +1,18 @@
+{
+    "__TEST__": "Description: JSON Feed 1.1 'authors' lists are parsed for the feed and its items Expect: not bozo and len(feed.authors) == 2 and feed.author == 'Jane Doe' and feed.authors[0].href == 'https://example.org/jane' and feed.authors[1].name == 'Second Author' and entries[0].author == 'John Roe' and entries[0].authors[0].href == 'https://example.org/john' -->",
+    "version": "https://jsonfeed.org/version/1.1",
+    "title": "Authors Example",
+    "authors": [
+        { "name": "Jane Doe", "url": "https://example.org/jane" },
+        { "name": "Second Author" }
+    ],
+    "items": [
+        {
+            "id": "1",
+            "content_text": "A post with its own author.",
+            "authors": [
+                { "name": "John Roe", "url": "https://example.org/john" }
+            ]
+        }
+    ]
+}
