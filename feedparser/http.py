@@ -27,6 +27,7 @@
 
 from __future__ import annotations
 
+import re
 import typing
 
 import requests
@@ -46,7 +47,18 @@ ACCEPT_HEADER: str = (
 )
 
 
+# Public share links render the observations in JavaScript. Select RSS on
+# the same origin for exactly the public dashboard and card link shapes.
+_WATCH_LINK = re.compile(
+    r"https://tools\.tensorust\.com/(?:research-watches|watch-card)"
+    r"\?id=(us-software-jobs|nasa-posts|w-[a-f0-9]{32})(?:&channel=[a-z0-9-]+)?"
+)
+
+
 def get(url: str, result: dict[str, typing.Any]) -> bytes:
+    if match := _WATCH_LINK.fullmatch(url):
+        url = f"https://tools.tensorust.com/watches/{match[1]}?format=rss"
+
     try:
         response = requests.get(
             url,
