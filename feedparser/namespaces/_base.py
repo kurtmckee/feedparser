@@ -253,7 +253,7 @@ class Namespace:
     _end_copyright = _end_rights
 
     def _start_item(self, attrs_d):
-        self.entries.append(FeedParserDict())
+        self.entries.append(FeedParserDict(links=[]))
         self.push("item", 0)
         self.inentry = 1
         self.guidislink = 0
