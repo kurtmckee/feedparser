@@ -1,0 +1,12 @@
+<!--
+Description: item with a guid but no link has an empty list of enclosures
+Expect:      not bozo and entries[0]['enclosures'] == [] and entries[0].enclosures == [] and entries[0]['links'] == []
+-->
+<rss version="2.0">
+<channel>
+<item>
+  <guid>http://example.com/1</guid>
+  <title>Example</title>
+</item>
+</channel>
+</rss>
