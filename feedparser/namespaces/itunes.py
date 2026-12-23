@@ -65,10 +65,16 @@ class Namespace:
         self._end_subtitle()
 
     def _start_itunes_summary(self, attrs_d):
-        self._start_summary(attrs_d)
+        if self.inentry and not self.insource:
+            self.push_content("itunes_summary", attrs_d, "text/plain", 1)
+        else:
+            self._start_summary(attrs_d)
 
     def _end_itunes_summary(self):
-        self._end_summary()
+        if self.inentry and not self.insource:
+            self.pop_content("itunes_summary")
+        else:
+            self._end_summary()
 
     def _start_itunes_owner(self, attrs_d):
         self.inpublisher = 1
