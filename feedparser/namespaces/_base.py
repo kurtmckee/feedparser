@@ -268,6 +268,13 @@ class Namespace:
 
     def _end_item(self):
         self.pop("item")
+        # Wait for the RSS description even when the podcast summary comes first.
+        if self.inentry:
+            entry = self.entries[-1]
+            if "itunes_summary" in entry and "summary" not in entry:
+                entry["summary"] = entry["itunes_summary"]
+                if "itunes_summary_detail" in entry:
+                    entry["summary_detail"] = entry["itunes_summary_detail"]
         self.inentry = 0
         self.hasContent = 0
 

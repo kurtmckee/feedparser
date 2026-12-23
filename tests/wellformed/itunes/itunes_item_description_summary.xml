@@ -1,0 +1,18 @@
+<!--
+Description: An iTunes summary does not replace an RSS description or become the item content
+Expect:      entries[0]['summary'] == 'Description' and entries[0]['itunes_summary'] == 'Podcast summary' and entries[0]['content'][0]['value'] == 'Full text' and entries[1]['summary'] == 'Second description' and entries[1]['itunes_summary'] == '' and 'content' not in entries[1]
+-->
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/DTDs/Podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<item>
+  <description>Description</description>
+  <content:encoded>Full text</content:encoded>
+  <itunes:summary>Podcast summary</itunes:summary>
+</item>
+<item>
+  <itunes:summary/>
+  <description>Second description</description>
+</item>
+</channel>
+</rss>
