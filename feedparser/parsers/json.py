@@ -109,8 +109,8 @@ class JSONParser:
         if "author" in e:
             self.parse_author(e["author"], entry)
 
-        if "attachments" in e:
-            entry["enclosures"] = [self.parse_attachment(a) for a in e["attachments"]]
+        attachments = e.get("attachments", [])
+        entry["links"] = [self.parse_attachment(a) for a in attachments]
 
         return entry
 
@@ -128,6 +128,7 @@ class JSONParser:
     @staticmethod
     def parse_attachment(attachment):
         enc = FeedParserDict()
+        enc["rel"] = "enclosure"
         enc["href"] = attachment["url"]
         enc["type"] = attachment["mime_type"]
         if "size_in_bytes" in attachment:
