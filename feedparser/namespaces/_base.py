@@ -483,6 +483,8 @@ class Namespace:
 
     def _start_enclosure(self, attrs_d):
         attrs_d = self._enforce_href(attrs_d)
+        if "href" in attrs_d:
+            attrs_d["href"] = self.resolve_uri(attrs_d["href"])
         context = self._get_context()
         attrs_d["rel"] = "enclosure"
         context.setdefault("links", []).append(FeedParserDict(attrs_d))

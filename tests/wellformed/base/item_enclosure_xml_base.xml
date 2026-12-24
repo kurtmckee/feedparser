@@ -1,0 +1,16 @@
+<!--
+Description: RSS item enclosure url is resolved against xml:base
+Expect:      not bozo and entries[0]['link'] == 'http://example.com/blog/posts/1' and entries[0]['enclosures'][0]['href'] == 'http://example.com/files/a.mp3'
+-->
+<rss version="2.0" xml:base="http://example.com/blog/">
+  <channel>
+    <title>t</title>
+    <link>http://example.com/blog/</link>
+    <description>d</description>
+    <item>
+      <title>episode</title>
+      <link>posts/1</link>
+      <enclosure url="/files/a.mp3" length="123" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>
