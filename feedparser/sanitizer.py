@@ -32,6 +32,11 @@ import re
 from .html import BaseHTMLProcessor
 from .urls import make_safe_absolute_uri
 
+# HTML data attributes (``data-*``) are inert custom data. The suffix is
+# restricted to characters that cannot break out of the attribute name
+# when the sanitized markup is reconstructed.
+_data_attribute_re = re.compile(r"data-[a-z0-9][a-z0-9._-]*\Z")
+
 
 class HTMLSanitizer(BaseHTMLProcessor):
     acceptable_elements = {
@@ -807,7 +812,7 @@ class HTMLSanitizer(BaseHTMLProcessor):
                 clean_value = self.sanitize_style(value)
                 if clean_value:
                     clean_attrs.append((key, clean_value))
-            elif key in acceptable_attributes:
+            elif key in acceptable_attributes or _data_attribute_re.match(key):
                 key = keymap.get(key, key)
                 # make sure the uri uses an acceptable uri scheme
                 if key == "href":

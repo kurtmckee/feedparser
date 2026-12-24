@@ -188,6 +188,7 @@ by default (all others are stripped):
     * contenteditable
     * coords
     * data
+    * data-* (custom data attributes)
     * datafld
     * datapagesize
     * datasrc
