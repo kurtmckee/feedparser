@@ -268,6 +268,19 @@ class Namespace:
 
     def _end_item(self):
         self.pop("item")
+        if (
+            self.inentry
+            and self.version.startswith("rss")
+            and "link" not in self.entries[-1]
+        ):
+            entry = self.entries[-1]
+            urls = [
+                link["href"]
+                for link in entry.get("links", [])
+                if link.get("rel") == "enclosure" and link.get("href")
+            ]
+            if len(urls) == 1 and urls[0].lower().startswith(("https://", "http://")):
+                entry["link"] = urls[0]
         self.inentry = 0
         self.hasContent = 0
 
