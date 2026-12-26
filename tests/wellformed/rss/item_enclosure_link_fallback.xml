@@ -1,0 +1,10 @@
+<!--
+Description: use a single RSS enclosure URL only when the item has no link
+Expect:      entries[0].link == 'https://example.com/a.mp3' and entries[1].link == 'https://example.com/post' and 'link' not in entries[2] and entries[3].link == 'https://example.com/id'
+-->
+<rss version="2.0"><channel>
+<item><enclosure url="https://example.com/a.mp3" type="audio/mpeg"/><guid isPermaLink="false">episode-1</guid></item>
+<item><enclosure url="https://example.com/b.mp3"/><link>https://example.com/post</link></item>
+<item><enclosure url="https://example.com/c.mp3"/><enclosure url="https://example.com/d.mp3"/></item>
+<item><guid>https://example.com/id</guid><enclosure url="https://example.com/e.mp3"/></item>
+</channel></rss>
