@@ -1,0 +1,5 @@
+Fixed
+-----
+
+*   Preserve UTC timestamps in compact ISO 8601 dates when the local clock
+    skips an hour for daylight saving time.

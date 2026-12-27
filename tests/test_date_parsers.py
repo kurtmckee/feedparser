@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from feedparser.datetimes import (
@@ -12,6 +14,27 @@ from feedparser.datetimes import (
     _parse_date_rfc822,
     _parse_date_w3dtf,
 )
+
+
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="requires time.tzset")
+def test_iso8601_utc_during_local_dst_gap(monkeypatch):
+    try:
+        with monkeypatch.context() as patch:
+            patch.setenv("TZ", "EST5EDT,M3.2.0,M11.1.0")
+            time.tzset()
+            assert _parse_date("20240310T02:30:00Z") == (
+                2024,
+                3,
+                10,
+                2,
+                30,
+                0,
+                6,
+                70,
+                0,
+            )
+    finally:
+        time.tzset()
 
 
 def test_none():

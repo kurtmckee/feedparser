@@ -25,6 +25,7 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+import calendar
 import re
 import time
 
@@ -98,7 +99,7 @@ def _parse_date_iso8601(date_string):
         year = int(year)
     month = params.get("month", "-")
     if not month or month == "-":
-        # ordinals are NOT normalized by mktime, we simulate them
+        # Count ordinal dates from the first day of January
         # by setting month=1, day=ordinal
         if ordinal:
             month = 1
@@ -129,7 +130,7 @@ def _parse_date_iso8601(date_string):
     hour = int(params.get("hour", 0))
     minute = int(params.get("minute", 0))
     second = int(float(params.get("second", 0)))
-    # weekday is normalized by mktime(), we can ignore it
+    # The weekday is recalculated during normalization.
     weekday = 0
     daylight_savings_flag = -1
     tm = [
@@ -154,7 +155,5 @@ def _parse_date_iso8601(date_string):
             tm[4] -= int(params.get("tzmin", 0))
         else:
             return None
-    # Python's time.mktime() is a wrapper around the ANSI C mktime(3c)
-    # which is guaranteed to normalize d/m/y/h/m/s.
-    # Many implementations have bugs, but we'll pretend they don't.
-    return time.localtime(time.mktime(tuple(tm)))
+    # The offset has already been applied. Local DST rules must not shift UTC.
+    return time.gmtime(calendar.timegm(tm))
