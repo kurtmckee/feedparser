@@ -1,0 +1,14 @@
+<!--
+Description: PRISM 2.1 gets its canonical prefix even with a different XML alias
+Expect:      not bozo and entries[0]['prism_doi'] == '10.0000/example' and entries[0]['prism_publicationname'] == 'Example Journal' and namespaces['prism'] == 'http://prismstandard.org/namespaces/basic/2.1/'
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:meta="http://prismstandard.org/namespaces/basic/2.1/">
+  <title>Example Journal</title>
+  <id>urn:example:feed</id>
+  <entry>
+    <title>Example paper</title>
+    <id>urn:example:paper</id>
+    <meta:doi>10.0000/example</meta:doi>
+    <meta:publicationName>Example Journal</meta:publicationName>
+  </entry>
+</feed>
