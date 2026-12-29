@@ -197,7 +197,7 @@ def test_encoding(encoding):
 
 
 def test_leading_whitespace_before_xml_declaration():
-    feed = "\n<?xml version=\"1.0\" encoding=\"utf-8\"?><rss version=\"2.0\"><channel><title>T</title><item><title>I</title></item></channel></rss>"
+    feed = '\n<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>T</title><item><title>I</title></item></channel></rss>'
     result = feedparser.parse(feed)
     assert result.bozo is False
     assert len(result.entries) == 1
