@@ -65,9 +65,17 @@ class Namespace:
         self._end_subtitle()
 
     def _start_itunes_summary(self, attrs_d):
+        # <itunes:summary> must not replace a summary that the feed already
+        # provided, for example the one built from <description>.
+        if "summary" in self._get_context():
+            self._itunes_summary_ignored = True
+            return
         self._start_summary(attrs_d)
 
     def _end_itunes_summary(self):
+        if getattr(self, "_itunes_summary_ignored", False):
+            self._itunes_summary_ignored = False
+            return
         self._end_summary()
 
     def _start_itunes_owner(self, attrs_d):
